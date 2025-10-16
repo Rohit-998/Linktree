@@ -3,12 +3,13 @@
 import Image from "next/image";
 import { LINKS } from "../lib/links";
 import LinkItem from "./components/LinkItem";
+import { Footer } from "./components/Footer";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-10 ">
+    <div className="flex flex-col items-center justify-between min-h-screen bg-background text-foreground">
       {/* hero */}
-      <section className="w-full max-w-md">
+      <section className="w-full max-w-lg text-center px-4 sm:px-6 md:px-8 lg:px-10 pt-16 pb-10">
         <Image
           src="/gdg.svg"
           alt="GDG RBU Logo"
@@ -16,18 +17,18 @@ export default function Home() {
           height={120}
           className="mx-auto mb-4"
         />
-        <h1 className="text-3xl font-bold text-center mb-2">
-          Google Developers Group
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">
+          Google Developer Groups
         </h1>
-        <p className="text-center text-muted-foreground mb-6 text-xl">
+        <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
           Empowering students with cutting-edge tech skills, community, and
-          resources for a futrue in technology. Join us to learn, build, and
+          resources for a future in technology. Join us to learn, build, and
           connect with fellow developers!
         </p>
       </section>
 
       {/* links */}
-      <section className="w-150">
+      <section className="w-full max-w-2xl space-y-4 px-4 pb-10">
         {LINKS.map((link) => (
           <LinkItem
             key={link.id}
@@ -39,6 +40,9 @@ export default function Home() {
           />
         ))}
       </section>
+
+      {/* footer */}
+      <Footer />
     </div>
   );
 }

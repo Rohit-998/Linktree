@@ -139,3 +139,89 @@
     color: var(--color-card-foreground);
   }
 }
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+/* === GDG Footer Styles === */
+#footer {
+  background: hsla(223, 84%, 5%, 0.7);
+  backdrop-filter: blur(2.5rem);
+  -webkit-backdrop-filter: blur(2.5rem);
+  box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.25);
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Animated blurred SVG background layer */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/images/footer-bg.svg);
+  background-position: bottom;
+  background-repeat: repeat-x;
+  background-size: 70%;
+  animation: bgMove 180s ease-in-out alternate infinite;
+  filter: blur(10px); /* adjust blur intensity here */
+  transform: scale(1.1); /* avoids clipping on edges */
+  z-index: -2;
+}
+
+/* Frosted glass overlay on top of blurred SVG */
+#footer {
+  background: hsla(223, 84%, 5%, 0.7);
+  backdrop-filter: blur(2.5rem);
+  -webkit-backdrop-filter: blur(2.5rem);
+  box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 1;
+}
+
+@media not all and (min-width: 768px) {
+  .footer {
+    background-size: cover;
+  }
+  #footer {
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+  }
+}
+
+@keyframes bgMove {
+  0% {
+    background-position: 0 0;
+    background-size: 50%;
+  }
+  50% {
+    background-position: bottom;
+    background-size: 150%;
+  }
+  100% {
+    background-position: 100% 0;
+    background-size: 80%;
+  }
+}
+/* === Layout fix for footer overlap === */
+html,
+body {
+  height: 100%;
+}
+
+#__next {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
